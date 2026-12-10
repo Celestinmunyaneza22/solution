@@ -1,0 +1,13 @@
+# Optional: run a local MongoDB with `docker compose up -d`
+services:
+  mongo:
+    image: mongo:7
+    container_name: wellnest-mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - wellnest-mongo-data:/data/db
+
+volumes:
+  wellnest-mongo-data:
